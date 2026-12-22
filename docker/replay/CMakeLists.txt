@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.8.10)
+project(slip_replay)
+set(CMAKE_CXX_STANDARD 17)
+find_package(catkin REQUIRED COMPONENTS roscpp husky_inekf)
+find_package(Eigen3 REQUIRED)
+catkin_package()
+include_directories(${catkin_INCLUDE_DIRS} ${EIGEN3_INCLUDE_DIR})
+# husky_inekf does not export its library; catkin_make builds both packages in one CMake context.
+add_executable(offline_replay offline_replay.cpp)
+target_link_libraries(offline_replay husky_inekf_lib ${catkin_LIBRARIES} boost_system)
